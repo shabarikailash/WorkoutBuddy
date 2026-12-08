@@ -9,7 +9,7 @@ A one-page, shareable personality quiz. 15 questions (practice court, press room
 ## Deploy on Vercel (free)
 1. On vercel.com: Add New → Project → import this GitHub repo.
 2. Set **Root Directory** to `tennis-quiz`. Framework preset: Other. No build command.
-3. Deploy. You get `your-project.vercel.app`.
+3. Deploy. You get `your-project.vercel.app`. (Live now: https://which-tennis-player.vercel.app)
 4. Make `og:image` / `twitter:image` in `index.html` absolute (`https://your-project.vercel.app/og.png`) so X shows the big preview card.
 
 Or from a terminal: `npx vercel --prod` inside `tennis-quiz/`.

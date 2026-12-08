@@ -6,15 +6,15 @@
 <meta name="claude:search" content="A fifteen-question personality quiz that matches you with one of sixteen tennis greats, from Federer and Nadal to Serena Williams, Sabalenka and Alcaraz. Questions follow a tennis life, from the practice court to the press room and date night. Each answer sends a ball across an illustrated tennis court, a form guide tracks each player's match live, and the result is a player card with your match percentages and a button to share it on X. Similar to a BuzzFeed-style which-one-are-you quiz.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="15 quick points, from the practice court to the press room. Answer on instinct and find out which tennis legend you play like.">
-<!-- Social preview: after deploying, change og:image and og:url to absolute URLs on your domain -->
 <meta property="og:title" content="Which tennis player are you?">
 <meta property="og:description" content="15 quick points, from the practice court to the press room. Answer on instinct and find out which tennis legend you play like.">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://which-tennis-player.vercel.app/og.png">
+<meta property="og:url" content="https://which-tennis-player.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which tennis player are you?">
 <meta name="twitter:description" content="15 quick points. Find out which tennis legend you play like.">
-<meta name="twitter:image" content="og.png">
+<meta name="twitter:image" content="https://which-tennis-player.vercel.app/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,7 +147,7 @@ footer{color:#ffffffc0;font-size:14px;margin-top:22px}
 <script>
 {
 // Where the site lives once deployed (used in share links). Leave empty to use the current page.
-const SITE_URL = '';
+const SITE_URL = 'https://which-tennis-player.vercel.app/';
 
 const P = {
   F:{id:'federer',short:'Federer',name:'Roger Federer',tag:'The Artist',surf:'grass',shot:'One-handed backhand down the line',home:'Grass',blurb:'You make hard things look effortless. Calm, elegant and quietly ruthless, you would rather win beautifully than win ugly, and somehow you usually do both.',vibe:'Grace under pressure'},
