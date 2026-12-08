@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which Tennis Player Are You?</title>
+<meta name="claude:search" content="A ten-question personality quiz that matches you with one of eight tennis greats, from Federer and Nadal to Serena Williams and Alcaraz. Each answer sends a ball across an illustrated tennis court, a form guide tracks each player's match live, and the result is a player card with your match percentages and a button to share it on X. Similar to a BuzzFeed-style which-one-are-you quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="10 quick points. Answer on instinct and find out which tennis legend you play like.">
+<!-- Social preview: after deploying, change og:image and og:url to absolute URLs on your domain -->
+<meta property="og:title" content="Which tennis player are you?">
+<meta property="og:description" content="10 quick points. Answer on instinct and find out which tennis legend you play like.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which tennis player are you?">
+<meta name="twitter:description" content="10 quick points. Find out which tennis legend you play like.">
+<meta name="twitter:image" content="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful quiz made to be shared, bright but tidy
+   IDEA a match on a real court: every answer is a point, the ball crosses the net, the result is the player's card
+   PICTURE a top-down tennis court whose ball flies to a new spot per answer, leaving ball marks; surface turns grass, clay or hard for your result
+   COLOUR court surface leads (hard-court blue by default), optic ball yellow as the accent, white lines, white or night-navy card
+   TYPE Barlow Condensed 800 for titles and the scoreboard, Barlow for text
+   LAYOUT laptop: title + scoreboard across the top, court left, question card right; phone: title, court strip, card */
+:root{color-scheme:light dark;--card:light-dark(#ffffff,#0e1a33);--ink:light-dark(#0c1a33,#eef2fb);--muted:light-dark(#4b5a75,#a9b6cf);--line:light-dark(#d6dde9,#2a3a5c);--ball:#dff34a;--o:#1a3f80;--s:#2c66c9;--s2:#2c66c9}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+body[data-surf=grass]{--o:#2c5a24;--s:#4f8c3c;--s2:#467f35}
+body[data-surf=clay]{--o:#8f3a1a;--s:#c95c33;--s2:#c95c33}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:light-dark(var(--o),color-mix(in srgb,var(--o) 55%,#050a16));color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;transition:background-color .6s}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;color:#fff;margin-bottom:clamp(16px,2.5vw,28px)}
+h1{font:800 clamp(32px,4.6vw,52px)/1.02 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.board{background:#0b1222;border-radius:10px;padding:10px 14px;display:grid;gap:6px;box-shadow:inset 0 0 0 2px #ffffff22}
+.board p{margin:0;font:600 15px/1 "Barlow Condensed",sans-serif;color:#c9d3e6;display:flex;justify-content:space-between;gap:16px}
+.board b{color:var(--ball);font-weight:800}
+.pips{display:grid;grid-template-columns:repeat(10,18px);gap:5px}
+.pips i{height:18px;border-radius:3px;background:#1e2a44}
+.pips i.on{background:var(--ball)}
+.pips i.now{background:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.court{position:sticky;top:16px;display:grid;gap:14px}
+.form{background:#0b1222;border-radius:14px;padding:14px 18px;color:#e6ecf7}
+.form h3{margin:0 0 8px;font:800 20px/1.1 "Barlow Condensed",sans-serif;color:#fff}
+.form .bar{font-size:15px;grid-template-columns:9em minmax(0,1fr) 3em}
+.form .track{background:#1e2a44}
+.form .track i{background:var(--ball);transition:width .6s}
+.form .bar:first-of-type .track i{background:var(--ball)}
+.court svg{display:block;width:100%;height:auto}
+.mark{fill:#ffffff55}
+body[data-surf=clay] .mark{fill:#7a2c10aa}
+#ball{transition:transform .7s cubic-bezier(.3,.1,.3,1)}
+#shadow{transition:transform .7s cubic-bezier(.3,.1,.3,1)}
+.hop{animation:hop .7s ease-out}
+@keyframes hop{0%{transform:scale(1)}45%{transform:scale(1.9)}100%{transform:scale(1)}}
+.card{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,34px);box-shadow:0 10px 30px #00000030}
+.step{font:600 15px/1 "Barlow Condensed",sans-serif;color:var(--muted);margin:0 0 10px}
+.q{font:800 clamp(28px,3.2vw,38px)/1.08 "Barlow Condensed",sans-serif;margin:0 0 20px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 17px/1.3 Barlow,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s,transform .1s}
+.opt:hover{border-color:var(--s)}
+.opt:active{transform:scale(.99)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.opt.picked{border-color:var(--o);background:color-mix(in srgb,var(--s) 14%,transparent)}
+.key{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--s) 16%,transparent);font:800 15px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px/1 Barlow,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--ball);border-color:var(--ball);color:#0c1a33}
+.btn.x{background:#0c0c0c;border-color:#0c0c0c;color:#fff}
+.btn.ghost{border-color:transparent;padding-inline:6px;color:var(--muted)}
+.lede{font-size:17px;color:var(--muted);margin:0 0 18px;max-width:46ch}
+@media(min-width:861px){.cast{display:none!important}}
+.cast{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.cast li{padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--s) 12%,transparent);font-size:14px;font-weight:500}
+.pre{display:block;font:600 18px/1.2 "Barlow Condensed",sans-serif;color:var(--muted)}
+.name{font:800 clamp(44px,6vw,72px)/.95 "Barlow Condensed",sans-serif;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.tag{font:800 24px/1.1 "Barlow Condensed",sans-serif;color:var(--o);margin:0 0 12px}
+:root[data-theme=dark] .tag{color:var(--ball)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:var(--ball)}}
+.blurb{margin:0 0 14px;font-size:17px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 18px;font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+.match{display:grid;gap:8px;margin:0 0 4px}
+.match h3{margin:0 0 2px;font:600 15px/1 "Barlow Condensed",sans-serif;color:var(--muted)}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:12px;border-radius:6px;background:color-mix(in srgb,var(--s) 14%,transparent);overflow:hidden}
+.track i{display:block;height:100%;background:var(--s);border-radius:6px}
+.bar:first-of-type .track i{background:var(--o)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+footer{color:#ffffffc0;font-size:14px;margin-top:22px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.court{position:static}.court svg{max-height:34vh;margin:0 auto;width:auto;max-width:100%}.form{display:none}}
+@media(max-width:600px){header{align-items:start}.pips{grid-template-columns:repeat(10,minmax(10px,18px))}.bar{grid-template-columns:7em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){#ball,#shadow,.form .track i{transition:none}.hop{animation:none}body{transition:none}}
+</style>
+</head>
+<body data-surf="hard">
+<div class="wrap">
+  <header>
+    <h1>Which tennis player are you?</h1>
+    <div class="board" aria-live="polite">
+      <p><span id="bLabel">Warm-up</span><b id="bScore">0 / 10</b></p>
+      <div class="pips" id="pips"></div>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="court">
+      <svg viewBox="-40 -30 860 420" id="courtSvg" aria-hidden="true">
+        <defs>
+          <pattern id="mow" width="78" height="360" patternUnits="userSpaceOnUse"><rect width="39" height="360" fill="var(--s)"/><rect x="39" width="39" height="360" fill="var(--s2)"/></pattern>
+        </defs>
+        <rect x="-40" y="-30" width="860" height="420" rx="14" fill="color-mix(in srgb,var(--o) 82%,#000)"/>
+        <rect x="0" y="0" width="780" height="360" fill="url(#mow)"/>
+        <g fill="none" stroke="#fff" stroke-width="4">
+          <rect x="0" y="0" width="780" height="360"/>
+          <path d="M0 45H780M0 315H780M180 45V315M600 45V315M180 180H600M0 180H12M780 180H768"/>
+        </g>
+        <g id="marks"></g>
+        <line x1="390" y1="-14" x2="390" y2="374" stroke="#0b1222" stroke-width="7"/>
+        <line x1="390" y1="-14" x2="390" y2="374" stroke="#fff" stroke-width="2" stroke-dasharray="2 5"/>
+        <circle cx="390" cy="-16" r="6" fill="#0b1222"/><circle cx="390" cy="376" r="6" fill="#0b1222"/>
+        <g id="shadow" style="transform:translate(560px,250px)"><ellipse rx="11" ry="5" cx="4" cy="12" fill="#00000055"/></g>
+        <g id="ball" style="transform:translate(560px,250px)"><g id="hop">
+          <circle r="11" fill="var(--ball)" stroke="#a7b82a" stroke-width="1.5"/>
+          <path d="M-8 -7c5 4 5 10 0 14M8 -7c-5 4-5 10 0 14" fill="none" stroke="#fff" stroke-width="1.8"/>
+        </g></g>
+      </svg>
+      <div class="form"><h3>Form guide</h3><div id="form"></div></div>
+    </div>
+    <section class="card" id="card"></section>
+  </main>
+  <footer>Just for fun. Not affiliated with any player, tour or tournament.</footer>
+</div>
+<script>
+{
+// Where the site lives once deployed (used in share links). Leave empty to use the current page.
+const SITE_URL = '';
+
+const P = {
+  F:{id:'federer',name:'Roger Federer',tag:'The Artist',surf:'grass',shot:'One-handed backhand down the line',home:'Grass',blurb:'You make hard things look effortless. Calm, elegant and quietly ruthless, you would rather win beautifully than win ugly, and somehow you usually do both.',vibe:'Grace under pressure'},
+  N:{id:'nadal',name:'Rafael Nadal',tag:'The Warrior',surf:'clay',shot:'Lefty topspin forehand',home:'Clay',blurb:'No lost cause exists for you. You fight for every point like it is match point, your routines are sacred, and you are humble the second it is over.',vibe:'Relentless heart'},
+  D:{id:'djokovic',name:'Novak Djokovic',tag:'The Wall',surf:'hard',shot:'Sliding return of serve',home:'Hard court',blurb:'Flexible, relentless and mentally unbreakable. Pressure is fuel to you, and when everyone thinks you are done, you get one more ball back.',vibe:'Unbreakable mind'},
+  S:{id:'serena',name:'Serena Williams',tag:'The Champion',surf:'hard',shot:'First serve',home:'Hard court',blurb:'Power, presence and pure will. You walk in and the scoreboard already feels different. Doubters are just extra motivation.',vibe:'Iconic power'},
+  A:{id:'alcaraz',name:'Carlos Alcaraz',tag:'The Spark',surf:'grass',shot:'Drop shot, then a lob',home:'Anywhere with a crowd',blurb:'Explosive, joyful and a little unpredictable. You would try a drop shot on match point, and you would be smiling while you did it.',vibe:'Joy and fireworks'},
+  J:{id:'sinner',name:'Jannik Sinner',tag:'The Iceman',surf:'hard',shot:'Flat backhand that skids through',home:'Hard court',blurb:'Calm outside, laser-focused inside. You trust the process, hit clean, and never let one bad point turn into two.',vibe:'Ice-cold focus'},
+  K:{id:'kyrgios',name:'Nick Kyrgios',tag:'The Wildcard',surf:'grass',shot:'Underarm serve',home:'Grass, loud crowd',blurb:'Pure talent, zero filter. You are the reason people buy tickets, and nobody, including you, knows what happens next.',vibe:'Chaos with talent'},
+  I:{id:'swiatek',name:'Iga Swiatek',tag:'The Perfectionist',surf:'clay',shot:'Heavy forehand',home:'Clay',blurb:'Intense, precise and quietly fierce. You prepare for everything, then overwhelm people with focus that never seems to drop.',vibe:'Precision and intensity'}
+};
+const ORDER = Object.keys(P);
+
+const Q = [
+  {q:'Pick your signature shot.', a:[
+    ['A one-handed backhand down the line',{F:3}],
+    ['A heavy topspin forehand that kicks up high',{N:3,I:1}],
+    ['A return that lands right on the baseline',{D:3,J:1}],
+    ['An ace nobody even moves for',{S:3,K:1}],
+    ['A drop shot, then a lob, just because',{A:3,K:1}],
+    ['A flat backhand that skids through the court',{J:2,I:1}]]},
+  {q:'It is 5-5 in the deciding set. You…',a:[
+    ['Go quiet. Breathe. Next point.',{J:3,D:1}],
+    ['Roar and fist-pump after every winner',{N:3,A:1}],
+    ['Think about an underarm serve',{K:3}],
+    ['Stare them down. This one is mine.',{S:3,D:1}],
+    ['Play freely, like it is a practice set',{F:2,A:2}],
+    ['Lock into my routine, ball by ball',{I:3,N:1}]]},
+  {q:'Your favourite surface?',a:[
+    ['Grass. Classic whites and strawberries.',{F:3,S:1,K:1}],
+    ['Clay. Long rallies and sliding.',{N:3,I:2,A:1}],
+    ['Hard court. Fast and fair.',{D:2,J:2,S:1}],
+    ['Doesn’t matter, I adapt to anything',{D:2,A:1}],
+    ['Whichever one has the rowdiest crowd',{K:3,A:1}]]},
+  {q:'Your pre-match routine is…',a:[
+    ['The same rituals, in the same order, every time',{N:3,I:1}],
+    ['Long stretch, breathing, mind and body work',{D:3}],
+    ['Headphones on, hype playlist loud',{A:2,S:1,K:1}],
+    ['Quiet and focused, minimal fuss',{J:3,F:1}],
+    ['A book or a puzzle to keep my head calm',{I:3,F:1}],
+    ['Routine? I’ll wing it',{K:3}]]},
+  {q:'Your fans would call you…',a:[
+    ['The Artist',{F:3}],
+    ['The Warrior',{N:3}],
+    ['The Wall',{D:2,J:1}],
+    ['The Showman',{K:2,A:1}],
+    ['The Queen of the court',{S:3,I:1}],
+    ['The Prodigy',{A:2,J:2,I:1}]]},
+  {q:'You just lost the first set. Now what?',a:[
+    ['Calmly adjust. It’s a long match.',{J:2,D:2,F:1}],
+    ['Raise the intensity and chase everything',{N:3,I:1}],
+    ['Have a word with the umpire. And the crowd.',{K:3,S:1}],
+    ['Smile and go for even bigger shots',{A:3}],
+    ['Get angry, then get even',{S:2,D:2}],
+    ['Take the ball earlier and attack first',{I:2,F:1,S:1}]]},
+  {q:'Off the court you’re most likely…',a:[
+    ['In the front row at fashion week',{S:3,F:1}],
+    ['Fishing, with family, staying grounded',{N:3,J:1}],
+    ['Watching basketball or streaming games',{K:3}],
+    ['Learning a language or trying a new diet',{D:3}],
+    ['Low-key with friends from back home',{A:2,J:2}],
+    ['Reading with rock music on',{I:3}]]},
+  {q:'What drives you?',a:[
+    ['Elegance. It should look effortless.',{F:3}],
+    ['Never giving away a single point',{N:3,I:1}],
+    ['Breaking every record there is',{D:3,S:1}],
+    ['Proving every doubter wrong',{S:3,K:1}],
+    ['Pure joy. Tennis should be fun.',{A:3,K:1}],
+    ['Getting 1% better every day',{J:3,I:1}]]},
+  {q:'Be honest. Your weakness?',a:[
+    ['I overthink when it matters most',{I:2,J:1}],
+    ['My temper',{K:2,S:1,D:1}],
+    ['I make it look too easy, so nobody sees the work',{F:3}],
+    ['I take risks I really don’t need to',{A:3,K:1}],
+    ['I’m too stubborn to lose',{N:2,D:2,S:1}],
+    ['I never show one',{J:2,D:1}]]},
+  {q:'You win the final. How do you celebrate?',a:[
+    ['Fall flat on my back on the court',{N:2,D:1,A:1}],
+    ['A few tears, then a gracious speech',{F:3}],
+    ['Hearts to every corner of the stadium',{D:3}],
+    ['A twirl and a big wave',{S:3}],
+    ['A quiet smile and a nod to my team',{J:3,I:1}],
+    ['Party with the crowd like a rock star',{K:2,A:2}]]}
+];
+
+// Highest score each player can reach, so match % is fair to everyone
+const MAX = {};
+for (const k of ORDER) MAX[k] = Q.reduce((s,x)=>s+Math.max(0,...x.a.map(o=>o[1][k]||0)),0);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st = {i:-1, ans:[]};
+
+function ranking(){
+  const sc = Object.fromEntries(ORDER.map(k=>[k,0]));
+  st.ans.forEach((a,qi)=>{ if(a!=null) for(const [k,v] of Object.entries(Q[qi].a[a][1])) sc[k]+=v; });
+  return ORDER.map(k=>({k,pct:Math.round(100*sc[k]/MAX[k]),s:sc[k]})).sort((x,y)=>y.pct-x.pct||y.s-x.s);
+}
+
+// Ball landing spot, deterministic per point and answer
+function spot(qi,ai){
+  let s = (qi*7919+ai*104729+17)%2147483647||1;
+  const r = ()=> (s=s*16807%2147483647)/2147483647;
+  const left = qi%2===0;
+  return {x:left?40+r()*310:430+r()*310, y:60+r()*240};
+}
+function moveBall(p){
+  $('ball').style.transform = $('shadow').style.transform = `translate(${p.x}px,${p.y}px)`;
+  const h = $('hop'); h.classList.remove('hop'); void h.getBBox(); h.classList.add('hop');
+}
+function drawMarks(){
+  $('marks').innerHTML = st.ans.slice(0,Math.max(0,Math.min(st.i,Q.length))).map((a,qi)=>{
+    if(a==null) return '';
+    const p = spot(qi,a);
+    return `<ellipse class="mark" cx="${p.x.toFixed(1)}" cy="${(p.y+4).toFixed(1)}" rx="9" ry="5"/>`;
+  }).join('');
+}
+function board(){
+  const done = st.ans.filter(a=>a!=null).length;
+  const n = Q.length;
+  $('pips').innerHTML = Q.map((_,i)=>`<i class="${st.ans[i]!=null?'on':''} ${i===st.i?'now':''}"></i>`).join('');
+  $('bLabel').textContent = st.shared ? 'Shared result' : st.i<0 ? 'Warm-up' : st.i>=n ? 'Match point' : `Point ${st.i+1}`;
+  $('bScore').textContent = `${Math.min(done,n)} / ${n}`;
+}
+function shareUrl(id){ return (SITE_URL || location.href.split('#')[0]) + '#' + id; }
+
+function render(){
+  const c = $('card');
+  const n = Q.length;
+  let surf = 'hard';
+  if (st.shared && Object.values(P).some(p=>p.id===st.shared)){
+    const p = Object.values(P).find(p=>p.id===st.shared);
+    surf = p.surf;
+    c.innerHTML = `<h2 class="name"><span class="pre">Your friend got</span>${esc(p.name)}</h2>
+      <p class="tag">${esc(p.tag)}</p><p class="blurb">${esc(p.blurb)}</p>
+      <div class="row"><button class="btn main" id="go">Find out which player you are</button></div>`;
+    $('go').onclick = ()=>{ st={i:0,ans:[]}; history.replaceState(null,'',location.pathname+location.search); render(); };
+  } else if (st.i<0){
+    c.innerHTML = `<p class="lede">Ten quick points. Answer on instinct, and we’ll match you with one of eight legends of the game.</p>
+      <ul class="cast">${ORDER.map(k=>`<li>${esc(P[k].name)}</li>`).join('')}</ul>
+      <div class="row"><button class="btn main" id="go">Serve</button><span class="note" style="margin:0">Takes about a minute</span></div>`;
+    $('go').onclick = ()=>{ st.i=0; render(); };
+  } else if (st.i<n){
+    const q = Q[st.i];
+    c.innerHTML = `<p class="step">Point ${st.i+1} of ${n}</p><h2 class="q">${esc(q.q)}</h2>
+      <div class="opts">${q.a.map((o,j)=>`<button class="opt ${st.ans[st.i]===j?'picked':''}" data-j="${j}"><span class="key">${j+1}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
+      <div class="row">${st.i>0?'<button class="btn ghost" id="back">← Previous point</button>':''}<button class="btn ghost" id="reset">Start over</button></div>`;
+    c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+    if ($('back')) $('back').onclick = ()=>{ st.i--; render(); };
+    $('reset').onclick = restart;
+  } else {
+    const r = ranking();
+    const p = P[r[0].k];
+    surf = p.surf;
+    const text = `I'm ${p.name}, ${p.tag} \u{1F3BE} (${r[0].pct}% match). Which tennis player are you?`;
+    const url = shareUrl(p.id);
+    c.innerHTML = `<h2 class="name"><span class="pre">You play like</span>${esc(p.name)}</h2>
+      <p class="tag">${esc(p.tag)}</p>
+      <p class="blurb">${esc(p.blurb)}</p>
+      <dl class="facts"><dt>Signature shot</dt><dd>${esc(p.shot)}</dd><dt>Home surface</dt><dd>${esc(p.home)}</dd><dt>Superpower</dt><dd>${esc(p.vibe)}</dd></dl>
+      <div class="match"><h3>Your closest matches</h3>${r.slice(0,4).map(x=>`<div class="bar"><span>${esc(P[x.k].name)}</span><span class="track"><i style="width:${Math.max(3,x.pct)}%"></i></span><b>${x.pct}%</b></div>`).join('')}</div>
+      <div class="row">
+        <a class="btn x" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}">Share on X</a>
+        <button class="btn" id="copy">Copy result</button>
+        <button class="btn ghost" id="again">Play again</button>
+      </div>
+      <p class="note" id="copied" aria-live="polite"></p>`;
+    $('copy').onclick = async ()=>{
+      try { await navigator.clipboard.writeText(text+' '+url); $('copied').textContent='Copied. Paste it anywhere.'; }
+      catch(e){ $('copied').textContent = text+' '+url; }
+    };
+    $('again').onclick = restart;
+    moveBall({x:600,y:180});
+  }
+  document.body.dataset.surf = surf;
+  drawMarks(); board();
+  const r = ranking(), byK = Object.fromEntries(r.map(x=>[x.k,x.pct]));
+  $('form').innerHTML = ORDER.map(k=>`<div class="bar"><span>${esc(P[k].name)}</span><span class="track"><i style="width:${byK[k]}%"></i></span><b>${byK[k]}%</b></div>`).join('');
+}
+function answer(j){
+  st.ans[st.i] = j;
+  moveBall(spot(st.i,j));
+  st.i++;
+  render();
+}
+function restart(){ st={i:0,ans:[]}; moveBall({x:560,y:250}); render(); }
+
+document.addEventListener('keydown',e=>{
+  if (st.i<0||st.i>=Q.length||st.shared||e.metaKey||e.ctrlKey||e.altKey) return;
+  const j = +e.key-1;
+  if (j>=0 && j<Q[st.i].a.length) answer(j);
+  if (e.key==='Backspace' && st.i>0){ st.i--; render(); }
+});
+
+function start(d){
+  if (d && typeof d.i==='number' && Array.isArray(d.ans)) st = {i:d.i,ans:d.ans};
+  const h = location.hash.slice(1);
+  if (st.i<0 && h && Object.values(P).some(p=>p.id===h)) st.shared = h;
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>({i:st.i,ans:st.ans}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
