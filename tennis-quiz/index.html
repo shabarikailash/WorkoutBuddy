@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Which Tennis Player Are You?</title>
-<meta name="claude:search" content="A twelve-question personality quiz that matches you with one of sixteen tennis greats, from Federer and Nadal to Serena Williams, Sabalenka and Alcaraz. Questions follow a match day, from the practice court to the press conference. Each answer sends a ball across an illustrated tennis court, a form guide tracks each player's match live, and the result is a player card with your match percentages and a button to share it on X. Similar to a BuzzFeed-style which-one-are-you quiz.">
+<meta name="claude:search" content="A fifteen-question personality quiz that matches you with one of sixteen tennis greats, from Federer and Nadal to Serena Williams, Sabalenka and Alcaraz. Questions follow a tennis life, from the practice court to the press room and date night. Each answer sends a ball across an illustrated tennis court, a form guide tracks each player's match live, and the result is a player card with your match percentages and a button to share it on X. Similar to a BuzzFeed-style which-one-are-you quiz.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="12 quick points, from the practice court to the press conference. Answer on instinct and find out which tennis legend you play like.">
+<meta name="description" content="15 quick points, from the practice court to the press room. Answer on instinct and find out which tennis legend you play like.">
 <!-- Social preview: after deploying, change og:image and og:url to absolute URLs on your domain -->
 <meta property="og:title" content="Which tennis player are you?">
-<meta property="og:description" content="12 quick points, from the practice court to the press conference. Answer on instinct and find out which tennis legend you play like.">
+<meta property="og:description" content="15 quick points, from the practice court to the press room. Answer on instinct and find out which tennis legend you play like.">
 <meta property="og:image" content="og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which tennis player are you?">
-<meta name="twitter:description" content="12 quick points. Find out which tennis legend you play like.">
+<meta name="twitter:description" content="15 quick points. Find out which tennis legend you play like.">
 <meta name="twitter:image" content="og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,6 +176,13 @@ const Q = [
     ['An ace nobody even moves for',{E:3,S:2,B:1}],
     ['A drop shot, then a lob, just because',{A:3,K:1}],
     ['A forehand hit so hard it echoes',{R:3,O:2,B:1}]]},
+  {scene:'Media day', q:'How do you get on with the tennis journalists?', a:[
+    ['They\u2019re my mates. I know everyone\u2019s name.',{M:2,R:2,A:1}],
+    ['Polite, professional, nothing they can use',{J:2,E:2,I:1}],
+    ['It\u2019s a game, and I enjoy winning it',{V:3,K:1}],
+    ['Long, thoughtful answers. I like a real conversation.',{F:2,T:2,C:1}],
+    ['Honestly, it drains me',{O:2,I:1}],
+    ['I give them a headline every single time',{B:2,S:1,K:1}]]},
   {scene:'Locker room', q:'Your pre-match routine is…', a:[
     ['The same rituals, in the same order, every time',{N:3,I:1}],
     ['Long stretch, breathing, mind and body work',{D:3}],
@@ -232,6 +239,13 @@ const Q = [
     ['Watching anime, gaming or making art',{O:3}],
     ['Filming TikToks with my team',{R:3,C:1}],
     ['Reading, with rock music on',{I:3,E:1}]]},
+  {scene:'Date night', q:'Love life check. Your idea of a perfect date?', a:[
+    ['A quiet dinner, phones away, no fuss',{J:2,E:2,N:1}],
+    ['Somewhere glamorous, dressed to the nines',{S:2,F:1,O:1}],
+    ['A spontaneous road trip with no plan',{A:2,B:1,K:1}],
+    ['Stargazing and a deep talk about life',{T:3,O:1}],
+    ['Cooking at home, then a board game I refuse to lose',{M:2,D:1,V:1,I:1}],
+    ['Somewhere loud: karaoke, a concert, the dance floor',{R:2,C:1,K:1}]]},
   {scene:'Social media', q:'Your posts are mostly…', a:[
     ['Late-night philosophy and travel vlogs',{T:3}],
     ['Memes, trolling and inside jokes',{V:2,K:2,M:2}],
@@ -239,6 +253,13 @@ const Q = [
     ['Dance trends and behind-the-scenes',{R:2,C:2}],
     ['Fashion shoots and big campaigns',{S:2,O:2,F:1}],
     ['Hype clips of my best shots',{B:2,A:2}]]},
+  {scene:'Hobby time', q:'Pick a hobby you\u2019d actually stick with.', a:[
+    ['Chess, or anything with strategy',{V:3,I:1}],
+    ['Fishing or golf, slow and outdoors',{N:2,J:1,M:1}],
+    ['Gaming, anime or drawing',{O:3,K:1}],
+    ['Photography, vlogging, journaling',{T:3,E:1}],
+    ['Starting a business or a fashion line',{S:3,F:1}],
+    ['Something new each month: a language, yoga, cooking',{D:3,C:1}]]},
   {scene:'Your documentary', q:'Your behind-the-scenes documentary is all about…', a:[
     ['Elegance. Making it look effortless.',{F:3,T:1}],
     ['Never giving away a single point',{N:2,M:2,C:1}],
@@ -308,7 +329,7 @@ function render(){
       <div class="row"><button class="btn main" id="go">Find out which player you are</button></div>`;
     $('go').onclick = ()=>{ st={i:0,ans:[]}; history.replaceState(null,'',location.pathname+location.search); render(); };
   } else if (st.i<0){
-    c.innerHTML = `<p class="lede">Twelve quick points across one match day, from the practice court to the press conference. Answer on instinct, and we’ll match you with one of sixteen legends of the game.</p>
+    c.innerHTML = `<p class="lede">Fifteen quick points across a tennis life, from the practice court and the press room to date night. Answer on instinct, and we’ll match you with one of sixteen legends of the game.</p>
       <ul class="cast">${ORDER.map(k=>`<li>${esc(P[k].name)}</li>`).join('')}</ul>
       <div class="row"><button class="btn main" id="go">Serve</button><span class="note" style="margin:0">Takes about two minutes</span></div>`;
     $('go').onclick = ()=>{ st.i=0; render(); };
