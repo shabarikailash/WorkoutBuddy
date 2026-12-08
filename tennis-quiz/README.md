@@ -6,10 +6,13 @@ A one-page, shareable personality quiz. 15 questions (practice court, press room
 - Share links look like `yoursite.com/#federer`; opening one shows that result with a "Find out which player you are" button.
 - Keys 1–6 answer, Backspace goes back.
 
-## Deploy (free)
-1. GitHub Pages: repo Settings → Pages → deploy from branch, folder `/tennis-quiz` (or copy this folder to its own repo).
-2. Or drag the folder onto Netlify Drop / Vercel.
-3. Then set `SITE_URL` near the top of the script, and make `og:image` / `twitter:image` absolute URLs (add a 1200×630 `og.png`) so tweets show a big preview card.
+## Deploy on Vercel (free)
+1. On vercel.com: Add New → Project → import this GitHub repo.
+2. Set **Root Directory** to `tennis-quiz`. Framework preset: Other. No build command.
+3. Deploy. You get `your-project.vercel.app`.
+4. Make `og:image` / `twitter:image` in `index.html` absolute (`https://your-project.vercel.app/og.png`) so X shows the big preview card.
+
+Or from a terminal: `npx vercel --prod` inside `tennis-quiz/`.
 
 ## Edit the quiz
 - Players: the `P` object (name, tag, blurb, surface...).
