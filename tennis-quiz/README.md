@@ -1,6 +1,6 @@
 # Which tennis player are you?
 
-A one-page, shareable personality quiz. 10 questions, 8 players, result card with a "Share on X" button.
+A one-page, shareable personality quiz. 12 match-day questions (practice court to press conference), 16 players, result card with a "Share on X" button.
 
 - Everything lives in `index.html` (no build step, no backend).
 - Share links look like `yoursite.com/#federer`; opening one shows that result with a "Find out which player you are" button.

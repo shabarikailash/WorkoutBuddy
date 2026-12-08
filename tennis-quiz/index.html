@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Which Tennis Player Are You?</title>
-<meta name="claude:search" content="A ten-question personality quiz that matches you with one of eight tennis greats, from Federer and Nadal to Serena Williams and Alcaraz. Each answer sends a ball across an illustrated tennis court, a form guide tracks each player's match live, and the result is a player card with your match percentages and a button to share it on X. Similar to a BuzzFeed-style which-one-are-you quiz.">
+<meta name="claude:search" content="A twelve-question personality quiz that matches you with one of sixteen tennis greats, from Federer and Nadal to Serena Williams, Sabalenka and Alcaraz. Questions follow a match day, from the practice court to the press conference. Each answer sends a ball across an illustrated tennis court, a form guide tracks each player's match live, and the result is a player card with your match percentages and a button to share it on X. Similar to a BuzzFeed-style which-one-are-you quiz.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="10 quick points. Answer on instinct and find out which tennis legend you play like.">
+<meta name="description" content="12 quick points, from the practice court to the press conference. Answer on instinct and find out which tennis legend you play like.">
 <!-- Social preview: after deploying, change og:image and og:url to absolute URLs on your domain -->
 <meta property="og:title" content="Which tennis player are you?">
-<meta property="og:description" content="10 quick points. Answer on instinct and find out which tennis legend you play like.">
+<meta property="og:description" content="12 quick points, from the practice court to the press conference. Answer on instinct and find out which tennis legend you play like.">
 <meta property="og:image" content="og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which tennis player are you?">
-<meta name="twitter:description" content="10 quick points. Find out which tennis legend you play like.">
+<meta name="twitter:description" content="12 quick points. Find out which tennis legend you play like.">
 <meta name="twitter:image" content="og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@ h1{font:800 clamp(32px,4.6vw,52px)/1.02 "Barlow Condensed",Impact,sans-serif;let
 .board{background:#0b1222;border-radius:10px;padding:10px 14px;display:grid;gap:6px;box-shadow:inset 0 0 0 2px #ffffff22}
 .board p{margin:0;font:600 15px/1 "Barlow Condensed",sans-serif;color:#c9d3e6;display:flex;justify-content:space-between;gap:16px}
 .board b{color:var(--ball);font-weight:800}
-.pips{display:grid;grid-template-columns:repeat(10,18px);gap:5px}
+.pips{display:grid;grid-auto-flow:column;grid-auto-columns:18px;gap:5px}
 .pips i{height:18px;border-radius:3px;background:#1e2a44}
 .pips i.on{background:var(--ball)}
 .pips i.now{background:#fff}
@@ -47,11 +47,15 @@ h1{font:800 clamp(32px,4.6vw,52px)/1.02 "Barlow Condensed",Impact,sans-serif;let
 .court{position:sticky;top:16px;display:grid;gap:14px}
 .form{background:#0b1222;border-radius:14px;padding:14px 18px;color:#e6ecf7}
 .form h3{margin:0 0 8px;font:800 20px/1.1 "Barlow Condensed",sans-serif;color:#fff}
-.form .bar{font-size:15px;grid-template-columns:9em minmax(0,1fr) 3em}
+#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
+.form .bar{font-size:15px;grid-template-columns:5.6em minmax(0,1fr) 2.6em}
 .form .track{background:#1e2a44}
 .form .track i{background:var(--ball);transition:width .6s}
-.form .bar:first-of-type .track i{background:var(--ball)}
+.form .bar .track i,.form .bar:first-of-type .track i{background:var(--ball)}
+.scene{display:inline-block;margin-left:8px;padding:4px 9px;border-radius:999px;background:var(--o);color:#fff;font:600 14px/1 "Barlow Condensed",sans-serif}
 .court svg{display:block;width:100%;height:auto}
+.grass{display:none}
+body[data-surf=grass] .grass{display:inline}
 .mark{fill:#ffffff55}
 body[data-surf=clay] .mark{fill:#7a2c10aa}
 #ball{transition:transform .7s cubic-bezier(.3,.1,.3,1)}
@@ -97,7 +101,7 @@ body[data-surf=clay] .mark{fill:#7a2c10aa}
 .note{font-size:14px;color:var(--muted);margin:12px 0 0}
 footer{color:#ffffffc0;font-size:14px;margin-top:22px}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.court{position:static}.court svg{max-height:34vh;margin:0 auto;width:auto;max-width:100%}.form{display:none}}
-@media(max-width:600px){header{align-items:start}.pips{grid-template-columns:repeat(10,minmax(10px,18px))}.bar{grid-template-columns:7em minmax(0,1fr) 3em}}
+@media(max-width:600px){header{align-items:start}.pips{grid-auto-columns:minmax(10px,18px)}.bar{grid-template-columns:7em minmax(0,1fr) 3em}}
 @media(prefers-reduced-motion:reduce){#ball,#shadow,.form .track i{transition:none}.hop{animation:none}body{transition:none}}
 </style>
 </head>
@@ -117,7 +121,8 @@ footer{color:#ffffffc0;font-size:14px;margin-top:22px}
           <pattern id="mow" width="78" height="360" patternUnits="userSpaceOnUse"><rect width="39" height="360" fill="var(--s)"/><rect x="39" width="39" height="360" fill="var(--s2)"/></pattern>
         </defs>
         <rect x="-40" y="-30" width="860" height="420" rx="14" fill="color-mix(in srgb,var(--o) 82%,#000)"/>
-        <rect x="0" y="0" width="780" height="360" fill="url(#mow)"/>
+        <rect x="0" y="0" width="780" height="360" fill="var(--s)"/>
+        <rect x="0" y="0" width="780" height="360" fill="url(#mow)" class="grass"/>
         <g fill="none" stroke="#fff" stroke-width="4">
           <rect x="0" y="0" width="780" height="360"/>
           <path d="M0 45H780M0 315H780M180 45V315M600 45V315M180 180H600M0 180H12M780 180H768"/>
@@ -144,87 +149,110 @@ footer{color:#ffffffc0;font-size:14px;margin-top:22px}
 const SITE_URL = '';
 
 const P = {
-  F:{id:'federer',name:'Roger Federer',tag:'The Artist',surf:'grass',shot:'One-handed backhand down the line',home:'Grass',blurb:'You make hard things look effortless. Calm, elegant and quietly ruthless, you would rather win beautifully than win ugly, and somehow you usually do both.',vibe:'Grace under pressure'},
-  N:{id:'nadal',name:'Rafael Nadal',tag:'The Warrior',surf:'clay',shot:'Lefty topspin forehand',home:'Clay',blurb:'No lost cause exists for you. You fight for every point like it is match point, your routines are sacred, and you are humble the second it is over.',vibe:'Relentless heart'},
-  D:{id:'djokovic',name:'Novak Djokovic',tag:'The Wall',surf:'hard',shot:'Sliding return of serve',home:'Hard court',blurb:'Flexible, relentless and mentally unbreakable. Pressure is fuel to you, and when everyone thinks you are done, you get one more ball back.',vibe:'Unbreakable mind'},
-  S:{id:'serena',name:'Serena Williams',tag:'The Champion',surf:'hard',shot:'First serve',home:'Hard court',blurb:'Power, presence and pure will. You walk in and the scoreboard already feels different. Doubters are just extra motivation.',vibe:'Iconic power'},
-  A:{id:'alcaraz',name:'Carlos Alcaraz',tag:'The Spark',surf:'grass',shot:'Drop shot, then a lob',home:'Anywhere with a crowd',blurb:'Explosive, joyful and a little unpredictable. You would try a drop shot on match point, and you would be smiling while you did it.',vibe:'Joy and fireworks'},
-  J:{id:'sinner',name:'Jannik Sinner',tag:'The Iceman',surf:'hard',shot:'Flat backhand that skids through',home:'Hard court',blurb:'Calm outside, laser-focused inside. You trust the process, hit clean, and never let one bad point turn into two.',vibe:'Ice-cold focus'},
-  K:{id:'kyrgios',name:'Nick Kyrgios',tag:'The Wildcard',surf:'grass',shot:'Underarm serve',home:'Grass, loud crowd',blurb:'Pure talent, zero filter. You are the reason people buy tickets, and nobody, including you, knows what happens next.',vibe:'Chaos with talent'},
-  I:{id:'swiatek',name:'Iga Swiatek',tag:'The Perfectionist',surf:'clay',shot:'Heavy forehand',home:'Clay',blurb:'Intense, precise and quietly fierce. You prepare for everything, then overwhelm people with focus that never seems to drop.',vibe:'Precision and intensity'}
+  F:{id:'federer',short:'Federer',name:'Roger Federer',tag:'The Artist',surf:'grass',shot:'One-handed backhand down the line',home:'Grass',blurb:'You make hard things look effortless. Calm, elegant and quietly ruthless, you would rather win beautifully than win ugly, and somehow you usually do both.',vibe:'Grace under pressure'},
+  N:{id:'nadal',short:'Nadal',name:'Rafael Nadal',tag:'The Warrior',surf:'clay',shot:'Lefty topspin forehand',home:'Clay',blurb:'No lost cause exists for you. You fight for every point like it is match point, your routines are sacred, and you are humble the second it is over.',vibe:'Relentless heart'},
+  D:{id:'djokovic',short:'Djokovic',name:'Novak Djokovic',tag:'The Wall',surf:'hard',shot:'Sliding return of serve',home:'Hard court',blurb:'Flexible, relentless and mentally unbreakable. Pressure is fuel to you, and when everyone thinks you are done, you get one more ball back.',vibe:'Unbreakable mind'},
+  S:{id:'serena',short:'Serena',name:'Serena Williams',tag:'The Champion',surf:'hard',shot:'First serve',home:'Hard court',blurb:'Power, presence and pure will. You walk in and the scoreboard already feels different. Doubters are just extra motivation.',vibe:'Iconic power'},
+  A:{id:'alcaraz',short:'Alcaraz',name:'Carlos Alcaraz',tag:'The Spark',surf:'grass',shot:'Drop shot, then a lob',home:'Anywhere with a crowd',blurb:'Explosive, joyful and a little unpredictable. You would try a drop shot on match point, and you would be smiling while you did it.',vibe:'Joy and fireworks'},
+  J:{id:'sinner',short:'Sinner',name:'Jannik Sinner',tag:'The Iceman',surf:'hard',shot:'Flat backhand that skids through',home:'Hard court',blurb:'Calm outside, laser-focused inside. You trust the process, hit clean, and never let one bad point turn into two.',vibe:'Ice-cold focus'},
+  K:{id:'kyrgios',short:'Kyrgios',name:'Nick Kyrgios',tag:'The Wildcard',surf:'grass',shot:'Underarm serve',home:'Grass, loud crowd',blurb:'Pure talent, zero filter. You are the reason people buy tickets, and nobody, including you, knows what happens next.',vibe:'Chaos with talent'},
+  I:{id:'swiatek',short:'Swiatek',name:'Iga Swiatek',tag:'The Perfectionist',surf:'clay',shot:'Heavy forehand',home:'Clay',blurb:'Intense, precise and quietly fierce. You prepare for everything, then overwhelm people with focus that never seems to drop.',vibe:'Precision and intensity'},
+  M:{id:'murray',short:'Murray',name:'Andy Murray',tag:'The Battler',surf:'grass',shot:'The lob that rescues a lost point',home:'Grass',blurb:'Dry wit, iron will and a gift for impossible comebacks. You shout at your team, apologise later, and never stop running.',vibe:'Never-say-die grit'},
+  O:{id:'osaka',short:'Osaka',name:'Naomi Osaka',tag:'The Quiet Storm',surf:'hard',shot:'First-strike forehand',home:'Hard court',blurb:'Gentle off the court, explosive on it. You feel things deeply, speak up when it matters, and once you get rolling nobody can stop you.',vibe:'Calm power'},
+  C:{id:'gauff',short:'Gauff',name:'Coco Gauff',tag:'The Natural',surf:'hard',shot:'Defence that turns into attack',home:'Hard court, under the lights',blurb:'Fast, fearless and wise beyond your years. You run down everything, say what you mean, and handle the spotlight like you were born in it.',vibe:'Speed and poise'},
+  R:{id:'sabalenka',short:'Sabalenka',name:'Aryna Sabalenka',tag:'The Tiger',surf:'hard',shot:'A forehand hit so hard it echoes',home:'Hard court',blurb:'All power, all heart, all personality. You roar on court, dance off it, and turn every press conference into a comedy set.',vibe:'Raw power and big laughs'},
+  V:{id:'medvedev',short:'Medvedev',name:'Daniil Medvedev',tag:'The Mastermind',surf:'hard',shot:'Return from way behind the baseline',home:'Hard court',blurb:'Unorthodox, sarcastic and secretly brilliant. You play tennis like chess, troll the crowd for fun, and somehow it all works.',vibe:'Thinking three moves ahead'},
+  E:{id:'rybakina',short:'Rybakina',name:'Elena Rybakina',tag:'The Silent Assassin',surf:'grass',shot:'Effortless ace',home:'Grass',blurb:'Calm, quiet and completely lethal. You barely change expression, let your serve do the talking, and leave opponents wondering what just happened.',vibe:'Zero panic'},
+  T:{id:'tsitsipas',short:'Tsitsipas',name:'Stefanos Tsitsipas',tag:'The Philosopher',surf:'clay',shot:'One-handed backhand',home:'Clay',blurb:'A deep thinker with a flowing game. You play with style, post your thoughts at 2am, and see every match as part of a bigger story.',vibe:'Style and big thoughts'},
+  B:{id:'shelton',short:'Shelton',name:'Ben Shelton',tag:'The Live Wire',surf:'hard',shot:'Lefty serve that rockets off the court',home:'Hard court, under the lights',blurb:'Big serve, bigger energy. You bring the noise, feed off the crowd, and celebrate big wins like you are hanging up on every doubter.',vibe:'Pure electricity'}
 };
 const ORDER = Object.keys(P);
 
 const Q = [
-  {q:'Pick your signature shot.', a:[
-    ['A one-handed backhand down the line',{F:3}],
-    ['A heavy topspin forehand that kicks up high',{N:3,I:1}],
-    ['A return that lands right on the baseline',{D:3,J:1}],
-    ['An ace nobody even moves for',{S:3,K:1}],
+  {scene:'Practice court', q:'Pick your signature shot.', a:[
+    ['A one-handed backhand down the line',{F:3,T:2}],
+    ['A heavy topspin forehand that kicks up high',{N:3,I:2}],
+    ['A return that lands right on the baseline',{D:3,V:2,J:1,M:1}],
+    ['An ace nobody even moves for',{E:3,S:2,B:1}],
     ['A drop shot, then a lob, just because',{A:3,K:1}],
-    ['A flat backhand that skids through the court',{J:2,I:1}]]},
-  {q:'It is 5-5 in the deciding set. You…',a:[
-    ['Go quiet. Breathe. Next point.',{J:3,D:1}],
-    ['Roar and fist-pump after every winner',{N:3,A:1}],
-    ['Think about an underarm serve',{K:3}],
-    ['Stare them down. This one is mine.',{S:3,D:1}],
-    ['Play freely, like it is a practice set',{F:2,A:2}],
-    ['Lock into my routine, ball by ball',{I:3,N:1}]]},
-  {q:'Your favourite surface?',a:[
-    ['Grass. Classic whites and strawberries.',{F:3,S:1,K:1}],
-    ['Clay. Long rallies and sliding.',{N:3,I:2,A:1}],
-    ['Hard court. Fast and fair.',{D:2,J:2,S:1}],
-    ['Doesn’t matter, I adapt to anything',{D:2,A:1}],
-    ['Whichever one has the rowdiest crowd',{K:3,A:1}]]},
-  {q:'Your pre-match routine is…',a:[
+    ['A forehand hit so hard it echoes',{R:3,O:2,B:1}]]},
+  {scene:'Locker room', q:'Your pre-match routine is…', a:[
     ['The same rituals, in the same order, every time',{N:3,I:1}],
     ['Long stretch, breathing, mind and body work',{D:3}],
-    ['Headphones on, hype playlist loud',{A:2,S:1,K:1}],
-    ['Quiet and focused, minimal fuss',{J:3,F:1}],
-    ['A book or a puzzle to keep my head calm',{I:3,F:1}],
-    ['Routine? I’ll wing it',{K:3}]]},
-  {q:'Your fans would call you…',a:[
-    ['The Artist',{F:3}],
-    ['The Warrior',{N:3}],
-    ['The Wall',{D:2,J:1}],
-    ['The Showman',{K:2,A:1}],
-    ['The Queen of the court',{S:3,I:1}],
-    ['The Prodigy',{A:2,J:2,I:1}]]},
-  {q:'You just lost the first set. Now what?',a:[
-    ['Calmly adjust. It’s a long match.',{J:2,D:2,F:1}],
-    ['Raise the intensity and chase everything',{N:3,I:1}],
-    ['Have a word with the umpire. And the crowd.',{K:3,S:1}],
-    ['Smile and go for even bigger shots',{A:3}],
-    ['Get angry, then get even',{S:2,D:2}],
-    ['Take the ball earlier and attack first',{I:2,F:1,S:1}]]},
-  {q:'Off the court you’re most likely…',a:[
-    ['In the front row at fashion week',{S:3,F:1}],
-    ['Fishing, with family, staying grounded',{N:3,J:1}],
-    ['Watching basketball or streaming games',{K:3}],
-    ['Learning a language or trying a new diet',{D:3}],
-    ['Low-key with friends from back home',{A:2,J:2}],
-    ['Reading with rock music on',{I:3}]]},
-  {q:'What drives you?',a:[
-    ['Elegance. It should look effortless.',{F:3}],
-    ['Never giving away a single point',{N:3,I:1}],
-    ['Breaking every record there is',{D:3,S:1}],
-    ['Proving every doubter wrong',{S:3,K:1}],
-    ['Pure joy. Tennis should be fun.',{A:3,K:1}],
-    ['Getting 1% better every day',{J:3,I:1}]]},
-  {q:'Be honest. Your weakness?',a:[
-    ['I overthink when it matters most',{I:2,J:1}],
-    ['My temper',{K:2,S:1,D:1}],
-    ['I make it look too easy, so nobody sees the work',{F:3}],
-    ['I take risks I really don’t need to',{A:3,K:1}],
-    ['I’m too stubborn to lose',{N:2,D:2,S:1}],
-    ['I never show one',{J:2,D:1}]]},
-  {q:'You win the final. How do you celebrate?',a:[
-    ['Fall flat on my back on the court',{N:2,D:1,A:1}],
-    ['A few tears, then a gracious speech',{F:3}],
+    ['Headphones on, hype playlist loud',{B:2,A:1,R:1,C:1}],
+    ['A book or a puzzle to keep my head calm',{I:3,T:1}],
+    ['Quiet and focused, minimal fuss',{J:2,E:2,F:1}],
+    ['Routine? I’ll wing it',{K:3,V:1}]]},
+  {scene:'Tour calendar', q:'The tour reaches your favourite stop. Where are you?', a:[
+    ['Grass. Classic whites and strawberries.',{F:3,E:2,M:2}],
+    ['Clay. Long rallies and sliding.',{N:3,I:2,T:2}],
+    ['Hard court. Fast and fair.',{J:2,V:2,O:2}],
+    ['Under the lights at a night session',{S:2,C:2,B:2}],
+    ['Doesn’t matter, I adapt to anything',{D:3,A:1,R:1}],
+    ['Whichever one has the rowdiest crowd',{K:3,A:1}]]},
+  {scene:'First set', q:'You just lost the first set. Now what?', a:[
+    ['Calmly adjust. It’s a long match.',{J:2,E:2,D:1,T:1}],
+    ['Raise the intensity and chase everything',{N:2,C:2,I:1,M:1}],
+    ['Have a word with the umpire. And the crowd.',{K:3,V:1}],
+    ['Smile and go for even bigger shots',{A:3,B:1}],
+    ['Get angry, then get even',{S:2,D:2,M:1}],
+    ['Swing harder. Power fixes everything.',{R:3,O:2}]]},
+  {scene:'Player’s box', q:'Mid-match, you look up at your team and…', a:[
+    ['Yell at them. That’s how I show love.',{M:3,K:1}],
+    ['Point to my head. It’s all mental.',{D:2,S:1}],
+    ['I don’t look up at all',{E:3,J:1}],
+    ['Big smile, thumbs up, we’re vibing',{A:2,C:2,R:1}],
+    ['Check the plan: A, B, C and D',{V:2,I:2}],
+    ['Find a familiar face and breathe',{O:2,N:1,F:1,T:1}]]},
+  {scene:'Deciding set', q:'It’s 5-5 in the deciding set. You…', a:[
+    ['Go quiet. Breathe. Next point.',{J:3,E:2}],
+    ['Roar and fist-pump after every winner',{N:2,R:2,M:1}],
+    ['Think about an underarm serve',{K:3,V:1}],
+    ['Stare them down. This one is mine.',{S:3,D:1}],
+    ['Play freely, like it’s a practice set',{F:2,A:2,B:1}],
+    ['Run down every ball and make them hit one more',{C:3,I:1}]]},
+  {scene:'Trophy ceremony', q:'You win the final. How do you celebrate?', a:[
+    ['Roar, fall flat on my back, then roar again',{N:2,R:2,A:1,C:1}],
+    ['A few tears, then a gracious speech',{F:3,M:1}],
     ['Hearts to every corner of the stadium',{D:3}],
-    ['A twirl and a big wave',{S:3}],
-    ['A quiet smile and a nod to my team',{J:3,I:1}],
-    ['Party with the crowd like a rock star',{K:2,A:2}]]}
+    ['A twirl and a big wave',{S:3,O:1}],
+    ['Hang up an imaginary phone',{B:3,K:1}],
+    ['A quiet smile and a nod to my team',{J:2,E:2,I:1}]]},
+  {scene:'Press conference', q:'A reporter asks about your worst loss of the year. You…', a:[
+    ['Give a dry one-liner and walk out',{M:3,E:1}],
+    ['Answer honestly, even if it gets emotional',{O:3,F:1,T:1}],
+    ['Go full sarcasm. The clip is viral by dinner.',{V:3,K:2}],
+    ['Laugh, joke with the reporters, make it fun',{R:3,A:1}],
+    ['Short answers. My tennis does the talking.',{J:2,E:2,I:1}],
+    ['Use the mic for something bigger than tennis',{C:3,O:1,S:1}]]},
+  {scene:'Day off', q:'Off the court you’re most likely…', a:[
+    ['In the front row at fashion week',{S:3,O:1,F:1}],
+    ['Fishing, with family, staying grounded',{N:3,J:1}],
+    ['Courtside at a basketball game',{K:3,B:1}],
+    ['Watching anime, gaming or making art',{O:3}],
+    ['Filming TikToks with my team',{R:3,C:1}],
+    ['Reading, with rock music on',{I:3,E:1}]]},
+  {scene:'Social media', q:'Your posts are mostly…', a:[
+    ['Late-night philosophy and travel vlogs',{T:3}],
+    ['Memes, trolling and inside jokes',{V:2,K:2,M:2}],
+    ['What posts? I barely open the app.',{E:2,J:2,I:1}],
+    ['Dance trends and behind-the-scenes',{R:2,C:2}],
+    ['Fashion shoots and big campaigns',{S:2,O:2,F:1}],
+    ['Hype clips of my best shots',{B:2,A:2}]]},
+  {scene:'Your documentary', q:'Your behind-the-scenes documentary is all about…', a:[
+    ['Elegance. Making it look effortless.',{F:3,T:1}],
+    ['Never giving away a single point',{N:2,M:2,C:1}],
+    ['Breaking every record there is',{D:3,S:1}],
+    ['Proving every doubter wrong',{S:2,V:1,K:1,B:1}],
+    ['Pure joy. Tennis should be fun.',{A:3,R:1,B:1}],
+    ['Getting 1% better every day',{J:2,I:2,E:1}]]},
+  {scene:'Off the record', q:'Be honest. Your weakness?', a:[
+    ['I overthink when it matters most',{I:2,O:2,T:1}],
+    ['My temper',{K:2,S:1,M:1}],
+    ['I make it look too easy, so nobody sees the work',{F:3,E:1}],
+    ['I take risks I really don’t need to',{A:3,B:2}],
+    ['I’m too stubborn to lose',{N:2,D:2}],
+    ['Double faults at the worst possible moment',{R:3,C:1}]]}
 ];
 
 // Highest score each player can reach, so match % is fair to everyone
@@ -280,13 +308,13 @@ function render(){
       <div class="row"><button class="btn main" id="go">Find out which player you are</button></div>`;
     $('go').onclick = ()=>{ st={i:0,ans:[]}; history.replaceState(null,'',location.pathname+location.search); render(); };
   } else if (st.i<0){
-    c.innerHTML = `<p class="lede">Ten quick points. Answer on instinct, and we’ll match you with one of eight legends of the game.</p>
+    c.innerHTML = `<p class="lede">Twelve quick points across one match day, from the practice court to the press conference. Answer on instinct, and we’ll match you with one of sixteen legends of the game.</p>
       <ul class="cast">${ORDER.map(k=>`<li>${esc(P[k].name)}</li>`).join('')}</ul>
-      <div class="row"><button class="btn main" id="go">Serve</button><span class="note" style="margin:0">Takes about a minute</span></div>`;
+      <div class="row"><button class="btn main" id="go">Serve</button><span class="note" style="margin:0">Takes about two minutes</span></div>`;
     $('go').onclick = ()=>{ st.i=0; render(); };
   } else if (st.i<n){
     const q = Q[st.i];
-    c.innerHTML = `<p class="step">Point ${st.i+1} of ${n}</p><h2 class="q">${esc(q.q)}</h2>
+    c.innerHTML = `<p class="step">Point ${st.i+1} of ${n}<span class="scene">${esc(q.scene)}</span></p><h2 class="q">${esc(q.q)}</h2>
       <div class="opts">${q.a.map((o,j)=>`<button class="opt ${st.ans[st.i]===j?'picked':''}" data-j="${j}"><span class="key">${j+1}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
       <div class="row">${st.i>0?'<button class="btn ghost" id="back">← Previous point</button>':''}<button class="btn ghost" id="reset">Start over</button></div>`;
     c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.j));
@@ -319,7 +347,7 @@ function render(){
   document.body.dataset.surf = surf;
   drawMarks(); board();
   const r = ranking(), byK = Object.fromEntries(r.map(x=>[x.k,x.pct]));
-  $('form').innerHTML = ORDER.map(k=>`<div class="bar"><span>${esc(P[k].name)}</span><span class="track"><i style="width:${byK[k]}%"></i></span><b>${byK[k]}%</b></div>`).join('');
+  $('form').innerHTML = ORDER.map(k=>`<div class="bar"><span>${esc(P[k].short)}</span><span class="track"><i style="width:${byK[k]}%"></i></span><b>${byK[k]}%</b></div>`).join('');
 }
 function answer(j){
   st.ans[st.i] = j;
